@@ -5,23 +5,21 @@ class SimulationWindow:
 
     def __init__(self):
         #window stuff
-        self.width = 100
-        self.height = 100
+        self.running = True
 
-        self.flags = pygame.HWSURFACE | pygame.DOUBLEBUF | pygame.RESIZABLE
-        self.window = pygame.display.set_mode((self.width, self.height),self.flags, vsync=1)
+        self.size = (100,100)
+
+        self.window = pygame.display.set_mode((self.size[0], self.size[1]), pygame.RESIZABLE)
         self.clock = pygame.time.Clock()
 
         pygame.display.set_caption("autopilot")
         
 
     def quit(self):
+        print("hello from quit function")
+        self.running = False
         pygame.quit()
 
-    def resize(self, event):
-        self.width, self.height = event.w, event.h
-        #self.window = pygame.display.set_mode((self.width, self.height), self.flags, vsync=1)
-    
     def draw_Boat(self, Boat):
         pass
 
